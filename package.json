@@ -1,0 +1,30 @@
+{
+  "name": "livematches",
+  "private": true,
+  "version": "0.1.0",
+  "productName": "BALL DAILY",
+  "description": "Worldwide live football scores - scores, clock, scorers, cards and substitutions.",
+  "author": "Konstantinos Dimitriadis",
+  "license": "MIT",
+  "copyright": "© 2027 Konstantinos Dimitriadis",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:web": "npm run dev --workspace web",
+    "build": "npm run build --workspace web",
+    "start": "npm run start --workspace server",
+    "test": "npm run test --workspace server",
+    "app": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/launch.ps1",
+    "install-shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-shortcut.ps1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
