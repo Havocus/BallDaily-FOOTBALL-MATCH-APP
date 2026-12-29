@@ -403,30 +403,6 @@ many matches are being played elsewhere instead of claiming there are none.
 
 ---
 
-## Security
-
-`server/.env` holds your API key and is gitignored — keep it that way. Copy
-`server/.env.example` to get started; it documents every setting.
-
-The server is a public read-only board, so there is nothing to log in to. What
-it does protect:
-
-| Risk | What stops it |
-| --- | --- |
-| Key disclosure | The key never leaves the server process. No response, log line or bundle contains it, and `/api/health` hides the provider, quota and budget behind `ADMIN_TOKEN`. |
-| Quota drain | `GET /api/matches/:id/detail` is the only route that can spend a request on demand. It refuses any id that is not already on the board, caches per fixture for `DETAIL_TTL_MS`, collapses concurrent opens into one call, and stops at the daily budget. |
-| Request floods | 240 requests per minute per address across all of `/api`. Set `TRUST_PROXY=1` behind a proxy, and leave it `0` otherwise — a caller can spoof `X-Forwarded-For`. |
-| Injection and XSS | Responses are JSON with `nosniff`; no query value is ever written into a header or reflected into a body. React escapes all feed text and the app uses no `dangerouslySetInnerHTML`. |
-| Clickjacking and sniffing | `Content-Security-Policy`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` and `Cross-Origin-Opener-Policy` on every response. |
-
-`npm test` includes a hostile-input suite (`server/test/security.test.js`) that
-runs these as assertions against a real server process: key disclosure, path
-traversal out of the served directory, quota drain through invented fixture
-ids, header injection, verb tampering, prototype pollution and the rate limit.
-
-Two things to change before putting this on the public internet rather than a
-home network: narrow `CORS_ORIGIN` from `*`, and put it behind HTTPS.
-
 ## License
 
 [MIT](LICENSE) &copy; Konstantinos Dimitriadis
