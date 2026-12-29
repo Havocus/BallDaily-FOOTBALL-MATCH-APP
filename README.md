@@ -424,4 +424,5 @@ many matches are being played elsewhere instead of claiming there are none.
 
 ## License
 
-[MIT](LICENSE) &copy; Konstantinos Dimitriadis
+&copy; 2027 Konstantinos Dimitriadis. All rights reserved — see [LICENSE](LICENSE).
+The app is free to use; the source code is not licensed for reuse.
