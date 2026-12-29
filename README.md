@@ -11,6 +11,25 @@ by competition, so you can read one region at a time.
 
 ---
 
+## Download it
+
+Grab **BALL DAILY Setup.exe** from the
+[Releases page](../../releases), run it, and the board installs like any other
+Windows program — its own window, a desktop icon and a Start-menu entry. You do
+not need Node, npm or a terminal, and nothing below this section applies to you.
+
+It opens on a **simulated** feed: the clock runs and goals arrive, but the
+matches are invented, and the app says so on screen. For real live football,
+open **BallDaily → API key and settings…** from the menu bar, paste a free key
+from [dashboard.api-football.com](https://dashboard.api-football.com) after
+`API_FOOTBALL_KEY=`, save, and restart the app. The file lives in
+`%APPDATA%\BALL DAILY\config.env` and survives upgrades.
+
+To build the installer yourself: `npm install && npm run dist`, which leaves it
+in `release/`.
+
+---
+
 ## Quick start
 
 ```bash

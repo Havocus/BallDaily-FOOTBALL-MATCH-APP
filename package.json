@@ -7,6 +7,7 @@
   "author": "Konstantinos Dimitriadis",
   "license": "MIT",
   "copyright": "© 2027 Konstantinos Dimitriadis",
+  "main": "desktop/main.js",
   "workspaces": [
     "server",
     "web"
@@ -19,10 +20,44 @@
     "start": "npm run start --workspace server",
     "test": "npm run test --workspace server",
     "app": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/launch.ps1",
-    "install-shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-shortcut.ps1"
+    "install-shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-shortcut.ps1",
+    "desktop": "electron .",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.havocus.balldaily",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "server/src/**/*",
+      "server/package.json",
+      "web/dist/**/*",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   },
   "engines": {
     "node": ">=20.11"
