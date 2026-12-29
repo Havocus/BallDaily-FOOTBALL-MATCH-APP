@@ -11,12 +11,20 @@ by competition, so you can read one region at a time.
 
 ---
 
-## Download it
+# ⬇ DOWNLOAD THE APP
 
-Grab **BALL DAILY Setup.exe** from the
-[Releases page](../../releases), run it, and the board installs like any other
-Windows program — its own window, a desktop icon and a Start-menu entry. You do
-not need Node, npm or a terminal, and nothing below this section applies to you.
+### [**Download BALL DAILY for Windows**](https://github.com/Havocus/BallDaily/releases/latest/download/BallDaily-Setup.exe)
+
+[![Download the app](https://img.shields.io/badge/DOWNLOAD%20THE%20APP-BALL%20DAILY%20for%20Windows-36e27e?style=for-the-badge&labelColor=05080a)](https://github.com/Havocus/BallDaily/releases/latest/download/BallDaily-Setup.exe)
+
+**119 MB · Windows 10 and 11 · no account, no sign-up**
+
+Run the installer and the board arrives like any other Windows program — its
+own window, a desktop icon and a Start-menu entry. You do not need Node, npm,
+a terminal or a browser, and nothing below this section applies to you.
+
+Windows will show **"Windows protected your PC"** the first time, because the
+app is not code-signed. Click **More info**, then **Run anyway**.
 
 It opens on a **simulated** feed: the clock runs and goals arrive, but the
 matches are invented, and the app says so on screen. For real live football,
@@ -25,8 +33,8 @@ from [dashboard.api-football.com](https://dashboard.api-football.com) after
 `API_FOOTBALL_KEY=`, save, and restart the app. The file lives in
 `%APPDATA%\BALL DAILY\config.env` and survives upgrades.
 
-To build the installer yourself: `npm install && npm run dist`, which leaves it
-in `release/`.
+To build the installer yourself: `npm install && npm run dist`, which leaves
+`BallDaily-Setup.exe` in `release/`.
 
 ---
 

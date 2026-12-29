@@ -15,11 +15,13 @@ fouls, shots, and both line-ups with player photos.
 
 ---
 
-## ⬇ Download
+# ⬇ DOWNLOAD THE APP
 
-### **[Download BALL DAILY for Windows](../../releases/latest/download/BallDaily-Setup.exe)**
+### [**Download BALL DAILY for Windows**](../../releases/latest/download/BallDaily-Setup.exe)
 
-119 MB · Windows 10 and 11 (64-bit) · No account, no sign-up
+[![Download the app](https://img.shields.io/badge/DOWNLOAD%20THE%20APP-BALL%20DAILY%20for%20Windows-36e27e?style=for-the-badge&labelColor=05080a)](../../releases/latest/download/BallDaily-Setup.exe)
+
+**119 MB · Windows 10 and 11 (64-bit) · No account, no sign-up**
 
 ---
 
