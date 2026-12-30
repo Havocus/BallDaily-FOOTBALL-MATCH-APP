@@ -13,26 +13,26 @@ by competition, so you can read one region at a time.
 
 # ⬇ DOWNLOAD THE APP
 
-[![Download for Windows](https://img.shields.io/badge/⬇%20WINDOWS-Download%20the%20installer-36e27e?style=for-the-badge&labelColor=05080a)](../../releases/latest/download/BallDaily-Setup.exe)
+[![Download for Windows](https://img.shields.io/badge/⬇%20WINDOWS-Download%20the%20installer-36e27e?style=for-the-badge&labelColor=05080a)](../../releases/latest)
 &nbsp;
 [![Get it on your phone](https://img.shields.io/badge/📱%20IPHONE%20%26%20ANDROID-How%20to%20install-ffc53d?style=for-the-badge&labelColor=05080a)](#-iphone-and-android)
 
 | | |
 | --- | --- |
-| 🖥 **Windows 10 / 11** | A real installer — [download it](../../releases/latest/download/BallDaily-Setup.exe) and run it |
+| 🖥 **Windows 10 / 11** | A real installer — [download it](../../releases/latest) and run it |
 | 📱 **iPhone / Android** | [Add it to your home screen](#-iphone-and-android) — there is no app-store download, see why below |
 
 ---
 
 ## 🖥 Windows
 
-### [**Download BallDaily-Setup.exe**](../../releases/latest/download/BallDaily-Setup.exe)
+### [**Go to the Releases page**](../../releases/latest)
 
 **119 MB · Windows 10 and 11 (64-bit) · no account, no sign-up**
 
 **How to install and run it**
 
-1. Click the button above and run **BallDaily-Setup.exe**.
+1. Click the button above, then download **BallDaily-Setup.exe** from the release and run it.
 2. Windows shows a blue box, **"Windows protected your PC"**. Click
    **More info**, then **Run anyway**. This appears because the app is not
    code-signed; a certificate costs hundreds of euros a year.
