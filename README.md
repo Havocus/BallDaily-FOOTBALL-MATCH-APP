@@ -13,25 +13,80 @@ by competition, so you can read one region at a time.
 
 # ⬇ DOWNLOAD THE APP
 
-### [**Download BALL DAILY for Windows**](https://github.com/Havocus/BallDaily/releases/latest/download/BallDaily-Setup.exe)
+## 🖥 Windows
 
-[![Download the app](https://img.shields.io/badge/DOWNLOAD%20THE%20APP-BALL%20DAILY%20for%20Windows-36e27e?style=for-the-badge&labelColor=05080a)](https://github.com/Havocus/BallDaily/releases/latest/download/BallDaily-Setup.exe)
+[![Download for Windows](https://img.shields.io/badge/DOWNLOAD%20THE%20APP-BALL%20DAILY%20for%20Windows-36e27e?style=for-the-badge&labelColor=05080a)](../../releases/latest/download/BallDaily-Setup.exe)
 
-**119 MB · Windows 10 and 11 · no account, no sign-up**
+### [**Download BallDaily-Setup.exe**](../../releases/latest/download/BallDaily-Setup.exe)
 
-Run the installer and the board arrives like any other Windows program — its
-own window, a desktop icon and a Start-menu entry. You do not need Node, npm,
-a terminal or a browser, and nothing below this section applies to you.
+**119 MB · Windows 10 and 11 (64-bit) · no account, no sign-up**
 
-Windows will show **"Windows protected your PC"** the first time, because the
-app is not code-signed. Click **More info**, then **Run anyway**.
+**How to install and run it**
 
-It opens on a **simulated** feed: the clock runs and goals arrive, but the
-matches are invented, and the app says so on screen. For real live football,
-open **BallDaily → API key and settings…** from the menu bar, paste a free key
-from [dashboard.api-football.com](https://dashboard.api-football.com) after
-`API_FOOTBALL_KEY=`, save, and restart the app. The file lives in
-`%APPDATA%\BALL DAILY\config.env` and survives upgrades.
+1. Click the button above and run **BallDaily-Setup.exe**.
+2. Windows shows a blue box, **"Windows protected your PC"**. Click
+   **More info**, then **Run anyway**. This appears because the app is not
+   code-signed; a certificate costs hundreds of euros a year.
+3. Choose a folder and click **Install**.
+4. Open **BALL DAILY** from your Desktop or the Start menu.
+
+You do not need Node, npm, a terminal or a browser. To remove it later:
+Windows Settings → Apps → BALL DAILY → Uninstall.
+
+## 📱 iPhone and Android
+
+The phone part needs one thing explained honestly: **BALL DAILY is a score
+board plus a small server, and a phone cannot run the server.** The phone is
+the screen; something has to feed it. So there is no `.apk` or App Store
+build — there is an *installable web app*, and it needs the server reachable.
+
+**Option 1 — your PC feeds your phone (works today, nothing to set up)**
+
+1. Run BALL DAILY on your Windows PC and leave it open.
+2. Put the phone on the **same Wi-Fi**.
+3. Find your PC's address: press `Win+R`, type `cmd`, run `ipconfig`, and read
+   the **IPv4 Address** (something like `192.168.1.14`).
+4. On the phone, open `http://192.168.1.14:4000` in the browser.
+5. **iPhone:** Share → **Add to Home Screen**. You get the icon and a
+   full-screen app with no browser bars.
+   **Android:** Chrome menu → **Add to Home screen**. Over plain `http` this
+   is a shortcut rather than a full install (see below).
+
+The catch: it only works while that PC is awake, running the app, and on the
+same Wi-Fi.
+
+**Option 2 — put it online, and it becomes a real app anywhere**
+
+Host the server once on a free tier (Render, Fly.io or Railway) and you get an
+`https://…` address. Open that on any phone and both iPhone and Android offer
+a **proper install** — own icon, own window, no browser chrome, works on
+mobile data anywhere in the world. Android only offers the full install over
+HTTPS, which is the one thing a home Wi-Fi address cannot give it.
+
+This suits the app well: the server polls the football feed **once** and
+serves everyone from that one result, so you and ten friends cost the same
+100 requests a day as you alone.
+
+---
+
+## Simulated matches, and switching them on for real
+
+However you open it, BALL DAILY starts on a **simulated** feed: the clock
+runs and goals arrive, but the matches are invented, and the app says so on
+screen. Live football needs a key, and every person gets their own free one.
+
+1. Get a free key at
+   [dashboard.api-football.com](https://dashboard.api-football.com).
+2. In the Windows app, open **BallDaily → API key and settings…** from the
+   menu bar. A text file opens.
+3. Paste the key after `API_FOOTBALL_KEY=`, with no quotes or spaces.
+4. Save, and restart the app.
+
+The file lives at `%APPDATA%\BALL DAILY\config.env` and survives upgrades.
+
+> The free plan allows 100 requests a day, which the app spreads over 24
+> hours. It cannot overspend: once the allowance is gone it keeps showing the
+> last board it received instead of going blank.
 
 To build the installer yourself: `npm install && npm run dist`, which leaves
 `BallDaily-Setup.exe` in `release/`.
@@ -86,17 +141,12 @@ not your source.
 
 ## Install it on a phone
 
-The board is a progressive web app, so a phone can keep it on the home screen
-with its own icon and open it without browser chrome. Start the server, find
-your PC's LAN address, and open `http://<your-ip>:4000` on the phone.
-
-- **iPhone / iPad:** Share → Add to Home Screen. This works over plain `http`
-  on your network, and uses `apple-touch-icon.png`.
-- **Android:** a full install (its own window, in the app drawer) needs the
-  page served over **https**, which a LAN `http://192.168.x.x` address is not.
-  Over plain http Chrome only offers a bookmark shortcut that opens in the
-  browser. Put the server behind https — a tunnel such as Cloudflare Tunnel or
-  ngrok is the quickest way — and the proper install appears.
+The steps are under [Download the app](#-download-the-app) above. What is worth
+knowing here is why Android behaves differently: a full install (its own
+window, in the app drawer) needs the page served over **https**, which a LAN
+`http://192.168.x.x` address is not, so over plain http Chrome offers only a
+bookmark shortcut. A tunnel such as Cloudflare Tunnel or ngrok is the quickest
+way to test the real thing without deploying.
 
 `sw.js` is a service worker that caches **nothing** on purpose. It exists
 because browsers will not offer to install a site without one; a score board
