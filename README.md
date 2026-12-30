@@ -13,9 +13,18 @@ by competition, so you can read one region at a time.
 
 # ⬇ DOWNLOAD THE APP
 
-## 🖥 Windows
+[![Download for Windows](https://img.shields.io/badge/⬇%20WINDOWS-Download%20the%20installer-36e27e?style=for-the-badge&labelColor=05080a)](../../releases/latest/download/BallDaily-Setup.exe)
+&nbsp;
+[![Get it on your phone](https://img.shields.io/badge/📱%20IPHONE%20%26%20ANDROID-How%20to%20install-ffc53d?style=for-the-badge&labelColor=05080a)](#-iphone-and-android)
 
-[![Download for Windows](https://img.shields.io/badge/DOWNLOAD%20THE%20APP-BALL%20DAILY%20for%20Windows-36e27e?style=for-the-badge&labelColor=05080a)](../../releases/latest/download/BallDaily-Setup.exe)
+| | |
+| --- | --- |
+| 🖥 **Windows 10 / 11** | A real installer — [download it](../../releases/latest/download/BallDaily-Setup.exe) and run it |
+| 📱 **iPhone / Android** | [Add it to your home screen](#-iphone-and-android) — there is no app-store download, see why below |
+
+---
+
+## 🖥 Windows
 
 ### [**Download BallDaily-Setup.exe**](../../releases/latest/download/BallDaily-Setup.exe)
 
